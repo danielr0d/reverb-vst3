@@ -144,4 +144,6 @@ CMakeFiles/echovy3.dir/source/controller.cpp.o: \
  /usr/include/asm-generic/errno-base.h /usr/include/bits/types/error_t.h \
  /usr/include/c++/15.2.1/bits/charconv.h \
  /usr/include/c++/15.2.1/bits/basic_string.tcc \
- /home/danie/codes/music/reverb-vst3/source/ids.h
+ /home/danie/codes/music/reverb-vst3/vst3sdk/pluginterfaces/base/ibstream.h \
+ /home/danie/codes/music/reverb-vst3/source/ids.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/base/source/fstreamer.h
