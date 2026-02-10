@@ -6,7 +6,7 @@
 namespace EchoVST3 {
 
 Processor::Processor() {
-    setControllerClass(FUID(0x1234ABCD, 0x56789EF0, 0x11223344, 0x55667788));
+    setControllerClass(FUID(0x1234ABCD, 0x56789EF0, 0x11223344, 0x55667789));
 }
 
 Processor::~Processor() {
@@ -19,6 +19,9 @@ tresult PLUGIN_API Processor::initialize(FUnknown* context) {
 
     addAudioInput(STR16("Audio Input"), SpeakerArr::kStereo);
     addAudioOutput(STR16("Audio Output"), SpeakerArr::kStereo);
+
+    // Initialize delay buffer with a default size
+    updateDelayBufferSize();
 
     return kResultOk;
 }
@@ -42,6 +45,13 @@ void Processor::updateDelayBufferSize() {
 void Processor::processStereoWide(float* inL, float* inR, float* outL, float* outR, int32_t numSamples) {
     int32_t bufferSize = (int32_t)delayBuffer.L.size();
     
+    if (bufferSize <= 0) {
+        // Safety check: if buffer not initialized, just copy input to output
+        std::memcpy(outL, inL, numSamples * sizeof(float));
+        std::memcpy(outR, inR, numSamples * sizeof(float));
+        return;
+    }
+    
     for (int32_t i = 0; i < numSamples; ++i) {
         float delayedL = delayBuffer.L[delayBuffer.writePos];
         float delayedR = delayBuffer.R[delayBuffer.writePos];
@@ -61,6 +71,13 @@ void Processor::processStereoWide(float* inL, float* inR, float* outL, float* ou
 
 void Processor::processPingPong(float* inL, float* inR, float* outL, float* outR, int32_t numSamples) {
     int32_t bufferSize = (int32_t)delayBuffer.L.size();
+    
+    if (bufferSize <= 0) {
+        // Safety check: if buffer not initialized, just copy input to output
+        std::memcpy(outL, inL, numSamples * sizeof(float));
+        std::memcpy(outR, inR, numSamples * sizeof(float));
+        return;
+    }
     
     for (int32_t i = 0; i < numSamples; ++i) {
         float delayedL = delayBuffer.L[delayBuffer.writePos];

@@ -1,0 +1,85 @@
+# Build directories
+build/
+cmake_build/
+dist/
+bin/
+lib/
+
+# CMake cache and generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+.clangd
+
+# C++ build artifacts
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.dll
+*.lib
+*.out
+*.app
+*.dSYM/
+
+# Dependencies
+vcpkg_installed/
+node_modules/
+
+# macOS
+.AppleDouble
+.LSOverride
+*.ipa
+*.dSYM
+.AppleDesktop
+
+# Windows
+.vs/
+.msvc/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*.swp
+*~
+
+# OS-specific
+*.exe
+*.out
+.DS_Store
+Thumbs.db
+
+# Test outputs
+test_results/
+*.gcov
+coverage/
+
+# Generated files from build system
+install_manifest.txt
+
+# VST3 specific
+*.vst3/
