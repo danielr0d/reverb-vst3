@@ -1,0 +1,47 @@
+vst3sdk/VSTGUI.build/vstgui/lib/CMakeFiles/vstgui.dir/platform/common/genericoptionmenu.cpp.o: \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/genericoptionmenu.cpp \
+ /usr/include/stdc-predef.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/genericoptionmenu.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../iplatformoptionmenu.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../events.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../iviewlistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../private/disabledeprecatedmessage.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../private/enabledeprecatedmessage.h \
+ /usr/include/c++/15.2.1/memory \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../animation/animations.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../animation/ianimationtarget.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../animation/timingfunctions.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../animation/animator.h \
+ /usr/include/c++/15.2.1/string /usr/include/c++/15.2.1/functional \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../animation/itimingfunction.h \
+ /usr/include/c++/15.2.1/map \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../cdatabrowser.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../cscrollview.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/icontrollistener.h \
+ /usr/include/c++/15.2.1/vector \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../cframe.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../platform/iplatformframecallback.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../cgraphicspath.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../clayeredviewcontainer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../iscalefactorchangedlistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../platform/iplatformviewlayer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../coffscreencontext.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/coptionmenu.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/cparamdisplay.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/ccontrol.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/../ifocusdrawing.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/icommandmenuitemtarget.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/ioptionmenulistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/../dispatchlist.h \
+ /usr/include/c++/15.2.1/algorithm \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/../cbitmap.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/../cresourcedescription.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/../pixelbuffer.h \
+ /usr/include/c++/15.2.1/cstdint \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/../platform/iplatformbitmap.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../controls/cscrollbar.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../cvstguitimer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../platform/iplatformtimer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../idatabrowserdelegate.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../dragging.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/common/../../idatapackage.h

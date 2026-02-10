@@ -1,0 +1,95 @@
+Echo VST3 Plugin - Quick Start Guide
+===================================
+
+PROJECT STRUCTURE:
+- source/        Main plugin source code
+  - processor.h/.cpp     Audio processing (delay/echo implementation)
+  - controller.h/.cpp    Parameter management
+  - factory.cpp          Plugin registration
+  - ids.h                Constants and parameter IDs
+- vst3sdk/       Steinberg VST3 SDK (auto-downloaded)
+- CMakeLists.txt Build configuration
+- build-all.sh   Automated build script (macOS/Linux)
+- build-all.bat  Automated build script (Windows)
+
+QUICK START:
+
+Step 1: Install Requirements
+----------------------------
+Windows:
+  1. Download CMake: https://cmake.org/download/
+  2. Download Visual Studio 2022 or build tools
+  3. Download Git: https://git-scm.com/download/win
+
+macOS:
+  brew install cmake
+
+Linux (Ubuntu/Debian):
+  sudo apt-get update
+  sudo apt-get install cmake build-essential git
+
+Step 2: Navigate to Project
+---------------------------
+cd /home/danie/codes/music/reverb-vst3
+
+Step 3: Build the Plugin
+------------------------
+On macOS/Linux:
+  chmod +x build-all.sh
+  ./build-all.sh
+
+On Windows:
+  build-all.bat
+
+Step 4: Find Your Plugin
+------------------------
+The compiled plugin will be in:
+  build/echovy3/echovy3.vst3     (macOS)
+  build/echovy3/echovy3.so       (Linux)
+  build/echovy3/Release/echovy3.dll (Windows)
+
+Step 5: Install the Plugin
+--------------------------
+macOS:
+  cp -r build/echovy3/Release/echovy3.vst3 ~/Library/Audio/Plug-Ins/VST3/
+
+Linux:
+  mkdir -p ~/.vst3
+  cp build/echovy3/echovy3.so ~/.vst3/
+
+Windows:
+  copy build\echovy3\Release\echovy3.dll "C:\Program Files\Common Files\VST3\"
+
+Step 6: Test in Your DAW
+------------------------
+Open your DAW (Ableton, FL Studio, Reaper, Studio One, etc.)
+Look for "Echo VST3" plugin
+Try these controls:
+  - Mix: Blend between dry (0%) and wet (100%)
+  - Echo Time: Delay length from 0-2000ms
+  - Feedback: How many repeats (0-100%)
+  - Mode: Switch between Wide (independent L/R) or Ping Pong (bouncing)
+
+PLUGIN FEATURES:
+- Stereo echo/delay effect
+- Mix knob: 0% (all dry signal) to 100% (all wet signal)
+- Echo Time: 0-2000ms delay duration
+- Feedback: 0-100% repeat amount
+- Mode selector:
+  * Wide: Left and right channels have independent delays
+  * Ping Pong: Delays alternate between left and right channels
+
+TROUBLESHOOTING:
+
+Plugin not found after build?
+  - Check the plugin output path matches your DAW's plugin folder
+  - Restart your DAW after installing
+  - Some DAWs need to rescan plugins
+
+Build fails?
+  - Make sure all tools are installed (cmake, compiler, git)
+  - Check CMake version is 3.15 or higher: cmake --version
+  - Delete build folder and try again: rm -rf build
+
+Questions?
+  See README.md for more details or BUILD_INSTRUCTIONS.txt for manual steps

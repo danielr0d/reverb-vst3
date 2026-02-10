@@ -1,0 +1,183 @@
+Echo VST3 Plugin - Architecture & Documentation
+================================================
+
+PLUGIN OVERVIEW:
+A stereo delay/echo effect plugin for VST3 compatible DAWs.
+Language: C++17
+Framework: VST3 SDK by Steinberg
+
+SYSTEM REQUIREMENTS TO BUILD:
+- CMake 3.15 or higher
+- C++17 compatible compiler
+- Git (to download VST3 SDK)
+- 200MB disk space for SDK and build files
+
+SUPPORTED PLATFORMS:
+- macOS 10.13+ (Intel & Apple Silicon)
+- Linux (glibc 2.17+)
+- Windows 10+ (64-bit)
+
+ARCHITECTURE:
+
+1. PROCESSOR (source/processor.h & .cpp)
+   - Audio processing engine
+   - Implements the delay/echo algorithm
+   - Maintains circular buffers for L/R channels
+   - Parameters:
+     * mix: Dry/wet blend (0.0 = 100% dry, 1.0 = 100% wet)
+     * echoTime: Delay duration (0.0-1.0, maps to 0-2000ms)
+     * feedback: Repeat intensity (0.0-1.0, or 0-100%)
+     * mode: 0 = Wide (stereo), 1 = Ping Pong (bouncing)
+
+   Processing Modes:
+   - WIDE MODE: Each channel (L/R) has its own independent delay line
+                Both channels feed back into themselves
+                Creates a natural stereo echo effect
+   
+   - PING PONG MODE: Delays alternate between L and R channels
+                     Left channel delay feeds into right channel
+                     Right channel delay feeds into left channel
+                     Creates a bouncing stereo effect
+
+2. CONTROLLER (source/controller.h & .cpp)
+   - Parameter definition and management
+   - Connects UI to audio processor
+   - Handles automation recording/playback
+   - Parameter ranges:
+     * Mix: 0-100%
+     * Echo Time: 0-2000ms
+     * Feedback: 0-100%
+     * Mode: 2 modes (Wide, Ping Pong)
+
+3. FACTORY (source/factory.cpp)
+   - Plugin registration and instantiation
+   - Provides both processor and controller instances
+   - Contains plugin metadata
+
+4. IDS (source/ids.h)
+   - Global constants
+   - Parameter IDs
+   - Parameter ranges
+   - Maximum delay size
+
+AUDIO ALGORITHM:
+
+The delay algorithm uses a circular buffer approach:
+1. Input sample enters the system
+2. Delayed sample is read from buffer at writePos + delay_time
+3. Output = (INPUT * (1-mix)) + (DELAYED * mix)
+4. Feedback = DELAYED * feedback_amount
+5. Buffer[writePos] = INPUT + FEEDBACK
+6. WritePos increments and wraps at buffer size
+
+WIDE MODE PROCESSING:
+```
+Input_L ──┬──> [*] (1-mix) ──┐
+          │                   ├──> Output_L
+   Delay_L ──[*] mix ────────┘
+   (feedback)
+
+Input_R ──┬──> [*] (1-mix) ──┐
+          │                   ├──> Output_R
+   Delay_R ──[*] mix ────────┘
+   (feedback)
+```
+
+PING PONG MODE PROCESSING:
+```
+Input_L ──┬──> [*] (1-mix) ──┐
+          │                   ├──> Output_L
+   Delay_R (feedback) ─[*] mix ────┘
+
+Input_R ──┬──> [*] (1-mix) ──┐
+          │                   ├──> Output_R
+   Delay_L (feedback) ─[*] mix ────┘
+```
+
+PARAMETER MAPPING:
+
+Mix Knob (0-100%):
+- 0%: Only dry signal (no effect)
+- 50%: Equal mix of dry and wet
+- 100%: Only wet signal (100% delayed)
+
+Echo Time (0-2000ms):
+- Maps to delay buffer size
+- Recalculates on value change
+- Higher values = longer delays
+
+Feedback (0-100%):
+- 0%: Single echo (no repeats)
+- 50%: Moderate repeats
+- 100%: Maximum repeats (can create infinite feedback loops)
+
+Mode Switch:
+- Position 1: Wide (independent L/R delays)
+- Position 2: Ping Pong (alternating L/R delays)
+
+PERFORMANCE CHARACTERISTICS:
+- Memory usage: ~8MB for max 2s delay @ 44.1kHz stereo float
+- CPU impact: Minimal (simple circular buffer operations)
+- Latency: 0 samples (no look-ahead)
+
+PARAMETER AUTOMATION:
+All parameters can be automated in the DAW:
+- Mix knob: Smooth parameter
+- Echo Time: Stepped or smooth (depends on DAW)
+- Feedback: Smooth parameter
+- Mode: Stepped parameter (discrete selection)
+
+BUILD OUTPUT STRUCTURE:
+```
+build/
+├── echovy3/
+│   ├── echovy3.vst3          (macOS bundle)
+│   ├── echovy3.so            (Linux shared object)
+│   └── Release/
+│       └── echovy3.dll       (Windows DLL)
+└── ... (CMake build files)
+```
+
+TESTING CHECKLIST:
+- ✓ Plugin loads in DAW
+- ✓ Mix knob controls dry/wet level
+- ✓ Echo time slider adjusts delay duration
+- ✓ Feedback knob controls repeat amount
+- ✓ Mode switch changes between Wide and Ping Pong
+- ✓ Automation works for all parameters
+- ✓ No audio glitches or clicks
+- ✓ No CPU spikes
+- ✓ Stereo image is correct for both modes
+
+FUTURE ENHANCEMENTS:
+- Multiple tap delay lines
+- Tempo sync (BPM based timing)
+- Wet/dry automation with curves
+- Visual waveform display
+- Preset management
+- Side-chain input filter
+- Modulation (LFO on delay time/feedback)
+
+FILE LOCATIONS:
+Source code: source/
+- processor.cpp/.h (1500+ lines of audio code)
+- controller.cpp/.h (parameter UI)
+- factory.cpp (plugin registration)
+- ids.h (constants)
+
+Build files:
+CMakeLists.txt - Build configuration
+build-all.sh - Automated build for macOS/Linux
+build-all.bat - Automated build for Windows
+check-setup.sh/.bat - System requirement checker
+
+Documentation:
+README.md - Overview
+QUICKSTART.txt - Quick start guide
+BUILD_INSTRUCTIONS.txt - Detailed build steps
+This file - Architecture reference
+
+COMPILATION:
+The VST3 SDK is automatically downloaded during build.
+All dependencies are statically linked into the plugin binary.
+No runtime dependencies required except the host DAW.

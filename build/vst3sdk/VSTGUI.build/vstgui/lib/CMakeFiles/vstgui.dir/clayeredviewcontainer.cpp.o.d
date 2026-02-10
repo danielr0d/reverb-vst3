@@ -1,0 +1,23 @@
+vst3sdk/VSTGUI.build/vstgui/lib/CMakeFiles/vstgui.dir/clayeredviewcontainer.cpp.o: \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/clayeredviewcontainer.cpp \
+ /usr/include/stdc-predef.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/clayeredviewcontainer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/iviewlistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/private/disabledeprecatedmessage.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/private/enabledeprecatedmessage.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/iscalefactorchangedlistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/iplatformviewlayer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/cframe.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/iplatformframecallback.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/coffscreencontext.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/iplatformframe.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../dragging.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../cbitmap.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../cresourcedescription.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../pixelbuffer.h \
+ /usr/include/c++/15.2.1/cstdint \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../platform/iplatformbitmap.h \
+ /usr/include/c++/15.2.1/vector \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../events.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/platform/../idatapackage.h \
+ /usr/include/c++/15.2.1/functional

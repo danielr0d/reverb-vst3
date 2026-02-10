@@ -1,0 +1,23 @@
+vst3sdk/VSTGUI.build/vstgui/lib/CMakeFiles/vstgui.dir/controls/ccontrol.cpp.o: \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/ccontrol.cpp \
+ /usr/include/stdc-predef.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/ccontrol.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../ifocusdrawing.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/icontrollistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../algorithm.h \
+ /usr/include/c++/15.2.1/cstdint /usr/include/c++/15.2.1/algorithm \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../events.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../cframe.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../platform/iplatformframecallback.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../cgraphicspath.h \
+ /usr/include/c++/15.2.1/vector \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../cvstguitimer.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../platform/iplatformtimer.h \
+ /usr/include/c++/15.2.1/functional \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../dispatchlist.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../iviewlistener.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../private/disabledeprecatedmessage.h \
+ /home/danie/codes/music/reverb-vst3/vst3sdk/vstgui4/vstgui/lib/controls/../private/enabledeprecatedmessage.h \
+ /usr/include/c++/15.2.1/cassert \
+ /usr/include/c++/15.2.1/x86_64-pc-linux-gnu/bits/c++config.h \
+ /usr/include/assert.h /usr/include/features.h

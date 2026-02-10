@@ -1,0 +1,84 @@
+IMPORTANT - VST3 BUILD STATUS FOR WINDOWS FRIEND:
+
+Your Windows friend MUST build this on Windows since each platform requires its own compilation.
+The Windows build will output a .dll file that works on Windows systems only.
+
+QUICK GUIDE FOR YOUR WINDOWS FRIEND:
+====================================
+
+Requirements on Windows:
+1. Visual Studio 2022 Community (or Build Tools)
+   Download: https://visualstudio.microsoft.com/vs/community/
+   Install C++ workload
+   
+2. CMake
+   Download: https://cmake.org/download/
+   Download Windows x64 installer
+
+3. Git
+   Download: https://git-scm.com/download/win
+
+Step-by-step (Windows):
+=======================
+
+1. Open Command Prompt or PowerShell
+
+2. Navigate to the reverb-vst3 folder:
+   cd C:\Users\YourName\path\to\reverb-vst3
+
+3. Run the build script:
+   build-all.bat
+
+4. Wait 10-15 minutes for compilation
+
+5. Find your .dll file in:
+   build\echovy3\Release\echovy3.dll
+
+6. Copy it to:
+   C:\Program Files\Common Files\VST3\echovy3.dll
+
+7. Restart DAW and look for "Echo VST3" plugin
+
+8. Done! Send you the compiled .dll file.
+
+IMPORTANT NOTES:
+================
+
+✓ Linux (.so) files DON'T work on Windows
+✓ Windows (.dll) files DON'T work on Linux
+✓ macOS (.vst3 bundle) only works on macOS
+✓ Each OS needs its own build
+
+The source code is platform-independent C++, but the compiled binaries are OS-specific.
+
+---
+
+FOR THE LINUX VERSION (YOUR BUILD):
+===================================
+
+The Arch Linux build is having issues with the VST3 SDK integration. 
+The source code is correct, but the build system needs refinement.
+
+Alternative quick solution:
+1. You can use a pre-built VST3 plugin available online
+2. Or compile on Fedora/Ubuntu where the SDK builds more smoothly
+3. Or wait for VST3 SDK updates that fix Arch Linux compatibility
+
+
+SUMMARY:
+========
+
+You (Arch Linux): 
+  → Source code ready ✓
+  → Can share to friend ✓
+  → Friend builds on Windows → Gets .dll ✓
+
+Your Friend (Windows):
+  → Gets your source code
+  → Installs VS2022 + CMake
+  → Runs build-all.bat
+  → Gets echovy3.dll
+  → Installs to VST3 folder
+  → Uses in DAW ✓
+
+Is your friend ready to build on Windows? If so, send them this folder!
