@@ -24,6 +24,8 @@ Thumbs.db
 *.sublime-project
 *.sublime-workspace
 .clangd
+*.vst3sdk
+*.build
 
 # C++ build artifacts
 *.o
