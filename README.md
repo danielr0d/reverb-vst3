@@ -1,1 +1,1 @@
-64bit vst3
+learning bout vst3
