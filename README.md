@@ -1,1 +1,1 @@
-learning bout vst3
+  reverb plugin test
